@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Kali Custom Login</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="layout">
+        <section class="left-col" aria-label="Clock">
+            <div class="clock">
+                <div id="clock-hour" class="clock-line">09</div>
+                <div class="clock-min-row">
+                    <span id="clock-min" class="clock-line">23</span><span id="clock-sec" class="clock-sec">:00</span>
+                </div>
+            </div>
+            <div id="date-pill" class="date-pill">LOADING...</div>
+        </section>
+
+        <section class="right-col" aria-label="Quick settings and login">
+            <div class="section-label">QUICK SETTINGS</div>
+
+            <div class="tiles-grid">
+                <button type="button" id="power-btn" class="tile">
+                    <span class="tile-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 3v8"/>
+                            <path d="M6.4 6.4a8 8 0 1 0 11.2 0"/>
+                        </svg>
+                    </span>
+                    <span class="tile-text">
+                        <span id="power-title" class="tile-title">POWER</span>
+                        <span id="power-sub" class="tile-sub">SHUT DOWN</span>
+                    </span>
+                </button>
+
+                <button type="button" id="screen-off-btn" class="tile">
+                    <span class="tile-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="4" width="18" height="12" rx="2"/>
+                            <path d="M8 20h8M12 16v4"/>
+                            <path d="M4 4l16 16"/>
+                        </svg>
+                    </span>
+                    <span class="tile-text">
+                        <span class="tile-title">SCREEN OFF</span>
+                        <span class="tile-sub">BLACKOUT</span>
+                    </span>
+                </button>
+
+                <button type="button" id="restart-btn" class="tile">
+                    <span class="tile-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 12a9 9 0 1 1-2.64-6.36"/>
+                            <path d="M21 3v6h-6"/>
+                        </svg>
+                    </span>
+                    <span class="tile-text">
+                        <span id="restart-title" class="tile-title">REBOOT</span>
+                        <span id="restart-sub" class="tile-sub">RESTART</span>
+                    </span>
+                </button>
+
+                <button type="button" id="suspend-btn" class="tile">
+                    <span class="tile-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/>
+                        </svg>
+                    </span>
+                    <span class="tile-text">
+                        <span id="suspend-title" class="tile-title">SLEEP</span>
+                        <span id="suspend-sub" class="tile-sub">SUSPEND</span>
+                    </span>
+                </button>
+            </div>
+
+            <div class="login-card">
+                <div class="card-header">
+                    <svg class="lock-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="5" y="11" width="14" height="10" rx="2"/>
+                        <path d="M8 11V7a4 4 0 0 1 8 0v4"/>
+                    </svg>
+                    <span>SYSTEM UI &bull; <span class="now-label">now</span></span>
+                </div>
+
+                <form id="login-form" autocomplete="off">
+                    <input
+                        type="password"
+                        id="password"
+                        class="password-pill"
+                        placeholder="PASSWORD REQUIRED"
+                        autofocus
+                    >
+
+                    <div class="action-row">
+                        <div class="user-pill-wrap">
+                            <span id="user-pill-static" class="user-pill">USER</span>
+                            <select id="user-select" class="user-pill user-select" aria-label="User"></select>
+                        </div>
+
+                        <button type="submit" id="unlock-btn" class="unlock-pill">
+                            <span>UNLOCK</span>
+                            <span class="arrow" aria-hidden="true">&rarr;</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <p id="error-msg" class="message" role="alert"></p>
+        </section>
+    </main>
+
+    <div id="blank-overlay" aria-hidden="true"></div>
+    <script src="script.js"></script>
+</body>
+</html>
